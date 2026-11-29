@@ -10,6 +10,7 @@ Every slide the Computer Science Society has used, in one place. The homepage (`
 
 | # | Date | Weekly | Deck |
 |---|------|--------|------|
+| 06 | Sem 1 wrap | Semester 2 plan: Dumbathon moved to 25 Jan to 2 Feb 2027, study week, exams and sem break in between, weekly meetings from Tue 19 Jan (online), marketing 18 to 23 Jan, proposal 27 Jan, finalists 28 Jan, hack 29 Jan to 1 Feb, NottsHack to March, Women in STEM, JC event, AGM and a university-planner style January to April calendar (5 slides) | [`weeklies/06-sem1-wrap/`](weeklies/06-sem1-wrap/) |
 | 05 | Tue 10 Nov 2026 | Panel Talk briefing: the week to Monday 16 Nov, promotion, dry run and the night part by part (14 slides) | [`weeklies/05-panel-talk/`](weeklies/05-panel-talk/) |
 | 04 | Tue 20 Oct 2026 | Welcome, Junior Committee (2 slides) | [`weeklies/04-welcome-jc/`](weeklies/04-welcome-jc/) |
 | 03 | Tue 13 Oct 2026 | Induction committee briefing (8 slides) | [`weeklies/03-induction/`](weeklies/03-induction/) |

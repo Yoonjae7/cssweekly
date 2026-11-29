@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f7f2">
+  <meta name="robots" content="noindex">
+  <title>CSS Weekly #06 — Sem 1 wrap</title>
+  <link rel="icon" href="../../assets/css-logo.png">
+  <style>
+    @font-face{font-family:Pixelify;src:url('../../assets/fonts/pixelify-400.ttf') format('truetype');font-weight:400;font-display:swap}
+    @font-face{font-family:Pixelify;src:url('../../assets/fonts/pixelify-600.ttf') format('truetype');font-weight:600;font-display:swap}
+    @font-face{font-family:DM;src:url('../../assets/fonts/dm-sans-400.ttf') format('truetype');font-weight:400;font-display:swap}
+    @font-face{font-family:DM;src:url('../../assets/fonts/dm-sans-600.ttf') format('truetype');font-weight:600;font-display:swap}
+    /* Pixelify's digits are hard to read (2 looks like 8), so digits come from DM Sans, like the weekly decks. */
+    @font-face{font-family:ClearDigits;src:url('../../assets/fonts/dm-sans-400.ttf') format('truetype');font-weight:400;font-display:swap;unicode-range:U+0030-0039}
+    @font-face{font-family:ClearDigits;src:url('../../assets/fonts/dm-sans-600.ttf') format('truetype');font-weight:600;font-display:swap;unicode-range:U+0030-0039}
+    :root{--paper:#f8f7f2;--card:#fdfcf9;--ink:#303044;--purple:#7070a2;--lavender:#b3aee0;--shadow:#d6d4e2;--screen:#2a2838;--mint:#98e7ad;--pink:#f1a1db;--sun:#fbe7a6;--muted:#55536a;--s:1;color-scheme:light}
+    *{box-sizing:border-box}
+    html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#1d1c27}
+    h1,h2,h3,p,ol,ul{margin:0}
+    .stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform:translate(-50%,-50%) scale(var(--s))}
+    .slide{position:absolute;inset:0;overflow:hidden;color:var(--ink);font:400 30px/1.4 DM,Arial,sans-serif;background-color:var(--paper);background-image:linear-gradient(rgba(112,112,162,.07) 2px,transparent 2px),linear-gradient(90deg,rgba(112,112,162,.07) 2px,transparent 2px);background-size:48px 48px}
+    .slide[hidden]{display:none}
+    h1,h2,h3{font-family:ClearDigits,Pixelify,monospace;font-weight:600}
+    h1 em{font-style:normal;color:var(--purple)}
+    .eyebrow{font:600 24px DM,Arial,sans-serif;letter-spacing:5px;text-transform:uppercase;color:var(--purple)}
+    .lede{font-size:34px;line-height:1.4;color:var(--muted)}
+    .footer{position:absolute;left:120px;right:120px;bottom:50px;display:flex;justify-content:space-between;font:400 24px ClearDigits,Pixelify,monospace;letter-spacing:1px;color:var(--purple)}
+
+    /* Window chrome: straight and calm, with a hard lavender shadow */
+    .window{position:absolute;border:4px solid var(--ink);background:var(--card);box-shadow:12px 12px 0 var(--shadow)}
+    .bar{display:flex;align-items:center;justify-content:space-between;height:54px;padding:0 20px 0 24px;background:var(--purple);color:#f2f0fb;font:400 28px ClearDigits,Pixelify,monospace}
+    .lights{display:flex;gap:10px}
+    .lights i{display:block;width:15px;height:15px;background:#d9d6f2}
+
+    /* Entrances: replayed each time a slide is shown */
+    .is-active .rise{animation:rise .6s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--d,0) * 110ms)}
+    @keyframes rise{from{opacity:0;transform:translateY(28px)}}
+    .is-active .pop{animation:pop .6s cubic-bezier(.34,1.3,.64,1) both;animation-delay:calc(var(--d,0) * 120ms)}
+    @keyframes pop{from{opacity:0;transform:scale(.94)}}
+
+    /* Shared heading block */
+    .head{position:absolute;left:120px;top:96px;right:120px}
+    .head h1{font-size:104px;line-height:1;letter-spacing:-1px;margin:22px 0 20px}
+    .head .lede{max-width:1500px}
+
+    /* Playful touches */
+    .asterisk{position:absolute;fill:none;stroke-width:17;pointer-events:none}
+    .asterisk.mint{stroke:var(--mint);animation:spin 18s linear infinite}
+    .asterisk.pink{stroke:var(--pink);animation:spin 12s linear infinite reverse}
+    @keyframes spin{to{rotate:360deg}}
+    .tape{position:absolute;top:-30px;left:200px;width:156px;height:48px;background:rgba(152,231,173,.8);transform:rotate(-3deg);z-index:2}
+    .binary{position:absolute;left:120px;bottom:62px;font:400 30px ClearDigits,Pixelify,monospace;letter-spacing:6px;color:var(--lavender)}
+    h2 em,h3 em{font-style:normal;color:var(--purple)}
+    .head .lede{white-space:nowrap}
+    .card{position:relative;border:4px solid var(--ink);background:var(--card);box-shadow:12px 12px 0 var(--shadow);transform:rotate(var(--tilt,0deg))}
+    .card .bar{height:48px;font-size:24px;padding:0 18px 0 20px}
+    .card .lights i{width:13px;height:13px}
+    .k{font:400 24px ClearDigits,Pixelify,monospace;letter-spacing:3px;color:var(--purple)}
+    .stamp{position:absolute;right:40px;top:-24px;z-index:2;padding:3px 16px;background:var(--c,var(--mint));border:4px solid var(--ink);font:400 24px ClearDigits,Pixelify,monospace;letter-spacing:2px;transform:rotate(3deg)}
+    .note-strip{position:absolute;left:120px;right:120px;top:900px;display:flex;align-items:center;gap:18px;font-size:30px;color:var(--muted)}
+    .note-strip i{flex:none;width:20px;height:20px;background:var(--mint);border:4px solid var(--ink)}
+
+    /* 1: cover */
+    .cover-copy{position:absolute;left:120px;top:200px;width:1040px}
+    .cover-copy h1{font-size:160px;line-height:.92;letter-spacing:-3px;margin:38px 0 44px}
+    .cover-copy .lede{font-size:38px;max-width:940px}
+    .tag{display:inline-block;margin-top:56px;padding:18px 32px;background:var(--mint);border:4px solid var(--ink);box-shadow:10px 10px 0 var(--shadow);font:400 34px ClearDigits,Pixelify,monospace}
+    .cover-window{left:1200px;top:220px;width:570px;transform:rotate(1.5deg)}
+    .cover-window .body{display:flex;flex-direction:column;align-items:center;padding:30px 30px 40px;background:var(--screen)}
+    .cover-window img{display:block;width:390px;height:390px;object-fit:contain}
+    .cover-window .loading{font:400 30px ClearDigits,Pixelify,monospace;color:var(--mint)}
+
+    /* University-style planner (slides 2 and 6) */
+    .planner{position:absolute;left:120px;width:1680px;display:grid;grid-template-columns:130px repeat(35,1fr);background:#fff;border:4px solid var(--ink);box-shadow:12px 12px 0 var(--shadow)}
+    .planner>*{min-width:0;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+    .planner .wd{display:grid;place-items:center;height:34px;background:var(--purple);color:#fff;font:600 17px DM,Arial,sans-serif}
+    .planner .mon{grid-row:span 2;display:flex;flex-direction:column;justify-content:center;padding-left:16px;font:600 32px/1.1 DM,Arial,sans-serif}
+    .planner .mon small{font:400 20px DM,Arial,sans-serif;color:var(--muted)}
+    .planner .num{display:grid;place-items:center;height:var(--nh,36px);font:400 21px DM,Arial,sans-serif}
+    .planner .blk{display:grid;place-items:center;height:var(--bh,104px);overflow:hidden;text-align:center;font:600 19px/1.25 DM,Arial,sans-serif;background:var(--c,#fff)}
+    .planner .blk.v span{writing-mode:vertical-rl;transform:rotate(180deg);font-size:15px;line-height:1.15;white-space:nowrap}
+    .blk.wk{--c:#fff27d}
+    .blk.study{--c:#7eeef4}
+    .blk.exam{--c:#ff6b66}
+    .blk.brk{--c:#dcdbe2}
+    .blk.ph{color:#c4161c}
+    .blk.dumb{--c:var(--mint)}
+    .blk.meet{--c:var(--screen);color:#fff}
+    .blk.pink{--c:var(--pink)}
+    .blk.lav{--c:var(--lavender)}
+    .blk.old{background:repeating-linear-gradient(45deg,#f6cdea,#f6cdea 8px,#fff 8px,#fff 16px)}
+    .blk.tbc{background:repeating-linear-gradient(45deg,#e2e0f4,#e2e0f4 8px,#fff 8px,#fff 16px)}
+    .blk.maybe{outline:4px dashed var(--ink);outline-offset:-8px}
+
+    .planner>.mkt,.planner>.mkt-tag{position:absolute;z-index:3;border:0}
+    .planner>.mkt{inset:-3px;border:7px solid #e0409f;pointer-events:none}
+    .planner>.mkt-tag{inset:14px -3px auto -3px;padding:12px 0 14px;text-align:center;background:var(--pink);border:5px solid #e0409f;font:600 28px/1.2 DM,Arial,sans-serif}
+    .planner>.mkt-tag::before{content:"";position:absolute;left:50%;top:-17px;margin-left:-14px;border:14px solid transparent;border-top:0;border-bottom:14px solid #e0409f}
+    .planner>.mkt-tag small{display:block;font:600 19px DM,Arial,sans-serif}
+    .planner .num.meet-day{background:var(--screen);color:#fff;font-weight:600}
+
+    /* 6: legend under the planner */
+    .legend{position:absolute;left:120px;right:120px;top:908px;display:flex;gap:44px;font-size:26px;color:var(--muted)}
+    .legend span{display:flex;align-items:center;gap:12px}
+    .legend i{display:block;width:26px;height:26px;border:3px solid var(--ink);background:var(--c)}
+    .legend i.dash{border-style:dashed}
+
+    /* 7: next steps */
+    .todo{position:absolute;left:120px;top:420px;width:1080px;display:grid;gap:34px;list-style:none;padding:0}
+    .todo li{display:flex;gap:28px;align-items:center}
+    .todo .n{flex:none;display:grid;place-items:center;width:78px;height:78px;border:4px solid var(--ink);background:var(--c);box-shadow:6px 6px 0 var(--shadow);font:600 38px DM,Arial,sans-serif}
+    .todo b{display:block;font:600 38px/1.2 DM,Arial,sans-serif}
+    .todo span.t{display:block;font-size:28px;line-height:1.3;color:var(--muted)}
+    .bye{left:1290px;top:420px;width:510px;transform:rotate(1.2deg)}
+    .bye .body{padding:38px 40px 46px;background:var(--screen);color:#ecebf7}
+    .bye .k{color:var(--mint)}
+    .bye .big{margin-top:18px;font:600 68px/1.1 ClearDigits,Pixelify,monospace;color:#fff}
+    .bye p.next{margin-top:30px;padding-top:24px;border-top:3px dashed var(--lavender);font:400 34px/1.35 ClearDigits,Pixelify,monospace;color:var(--mint)}
+    .pager{position:fixed;right:16px;bottom:16px;padding:4px 10px;border-radius:999px;background:rgba(0,0,0,.7);color:#fff;font:12px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums;opacity:0;transition:opacity .3s;pointer-events:none}
+    .pager.on{opacity:1}
+    @media (prefers-reduced-motion:reduce){.asterisk,.is-active .rise,.is-active .pop{animation:none}}
+    @page{size:1920px 1080px;margin:0}
+    @media print{
+      html,body{width:auto;height:auto;overflow:visible;background:none}
+      .stage{position:static;transform:none}
+      .slide,.slide[hidden]{position:relative;display:block;width:1920px;height:1080px;break-after:page;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+      .pager{display:none}
+    }
+  </style>
+</head>
+<body>
+  <main class="stage" id="stage" aria-label="CSS Weekly #06">
+
+    <!-- 1 · Sem 1 wrap -->
+    <section class="slide" aria-label="Slide 1: Sem 1 wrap">
+      <div class="cover-copy">
+        <p class="eyebrow rise">Computer Science Society / Committee weekly</p>
+        <h1 class="rise" style="--d:1">Sem 1<br><em>wrap.</em></h1>
+        <p class="lede rise" style="--d:2">Plans for Semester 2.</p>
+        <div class="tag rise" style="--d:3">January – April 2027</div>
+      </div>
+      <div class="window cover-window pop" style="--d:2">
+        <div class="tape" aria-hidden="true"></div>
+        <div class="bar"><span>sem1_wrap.exe</span><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span></div>
+        <div class="body">
+          <img src="../../assets/css-logo.png" alt="Computer Science Society logo">
+          <p class="loading">&gt; saving semester 1...</p>
+        </div>
+      </div>
+      <svg class="asterisk mint" style="left:1720px;top:96px;width:120px;height:120px" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4v92M4 50h92M17.5 17.5l65 65M82.5 17.5l-65 65"/></svg>
+      <svg class="asterisk pink" style="left:1120px;top:820px;width:78px;height:78px" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4v92M4 50h92M17.5 17.5l65 65M82.5 17.5l-65 65"/></svg>
+      <p class="binary" aria-hidden="true">01010011 01000101 01001101 00110010</p>
+    </section>
+
+    <!-- 2 · Dumbathon is postponed -->
+    <section class="slide" aria-label="Slide 2: Dumbathon is postponed" hidden>
+      <div class="head">
+        <p class="eyebrow rise">Dumbathon / Schedule change</p>
+        <h1 class="rise" style="--d:1">Dumbathon is <em>postponed.</em></h1>
+        <p class="lede rise" style="--d:2">Old: 30 Nov – 8 Dec 2026. New target: 25 Jan – 2 Feb 2027.</p>
+      </div>
+      <div class="planner pop" style="--d:3;top:394px"><div></div><div class="wd">M</div><div class="wd">T</div><div class="wd">W</div><div class="wd">T</div><div class="wd">F</div><div class="wd">S</div><div class="wd">S</div><div class="wd">M</div><div class="wd">T</div><div class="wd">W</div><div class="wd">T</div><div class="wd">F</div><div class="wd">S</div><div class="wd">S</div><div class="wd">M</div><div class="wd">T</div><div class="wd">W</div><div class="wd">T</div><div class="wd">F</div><div class="wd">S</div><div class="wd">S</div><div class="wd">M</div><div class="wd">T</div><div class="wd">W</div><div class="wd">T</div><div class="wd">F</div><div class="wd">S</div><div class="wd">S</div><div class="wd">M</div><div class="wd">T</div><div class="wd">W</div><div class="wd">T</div><div class="wd">F</div><div class="wd">S</div><div class="wd">S</div><div class="mon">Dec<small>2026</small></div><div class="num"></div><div class="num">1</div><div class="num">2</div><div class="num">3</div><div class="num">4</div><div class="num">5</div><div class="num">6</div><div class="num">7</div><div class="num">8</div><div class="num">9</div><div class="num">10</div><div class="num">11</div><div class="num">12</div><div class="num">13</div><div class="num">14</div><div class="num">15</div><div class="num">16</div><div class="num">17</div><div class="num">18</div><div class="num">19</div><div class="num">20</div><div class="num">21</div><div class="num">22</div><div class="num">23</div><div class="num">24</div><div class="num">25</div><div class="num">26</div><div class="num">27</div><div class="num">28</div><div class="num">29</div><div class="num">30</div><div class="num">31</div><div class="num"></div><div class="num"></div><div class="num"></div><div class="blk"></div><div class="blk old" style="grid-column:span 5"><span>OLD DUMBATHON<br>DATES</span></div><div class="blk"></div><div class="blk old" style="grid-column:span 2"><span>OLD</span></div><div class="blk wk" style="grid-column:span 2"><span>WEEK<br>15</span></div><div class="blk ph v" style="grid-column:span 1"><span>Public<br>Holiday</span></div><div class="blk wk v" style="grid-column:span 1"><span>WK 15</span></div><div class="blk"></div><div class="blk wk" style="grid-column:span 6"><span>WEEK 16</span></div><div class="blk"></div><div class="blk study" style="grid-column:span 4"><span>STUDY<br>WEEK</span></div><div class="blk ph v" style="grid-column:span 1"><span>Public<br>Holiday</span></div><div class="blk study v" style="grid-column:span 1"><span>STUDY WK</span></div><div class="blk"></div><div class="blk study" style="grid-column:span 4"><span>STUDY<br>WEEK</span></div><div class="blk"></div><div class="blk"></div><div class="blk"></div><div class="mon">Jan<small>2027</small></div><div class="num"></div><div class="num"></div><div class="num"></div><div class="num"></div><div class="num">1</div><div class="num">2</div><div class="num">3</div><div class="num">4</div><div class="num">5</div><div class="num">6</div><div class="num">7</div><div class="num">8</div><div class="num">9</div><div class="num">10</div><div class="num">11</div><div class="num">12</div><div class="num">13</div><div class="num">14</div><div class="num">15</div><div class="num">16</div><div class="num">17</div><div class="num">18</div><div class="num meet-day">19</div><div class="num">20</div><div class="num">21</div><div class="num">22</div><div class="num">23</div><div class="num">24</div><div class="num">25</div><div class="num">26</div><div class="num">27</div><div class="num">28</div><div class="num">29</div><div class="num">30</div><div class="num">31</div><div class="blk"></div><div class="blk"></div><div class="blk"></div><div class="blk"></div><div class="blk ph v" style="grid-column:span 1"><span>Public<br>Holiday</span></div><div class="blk study v" style="grid-column:span 1"><span>STUDY WK</span></div><div class="blk"></div><div class="blk exam" style="grid-column:span 6"><span>SEMESTER 1<br>EXAMS</span></div><div class="blk"></div><div class="blk exam" style="grid-column:span 6"><span>SEMESTER 1<br>EXAMS</span></div><div class="blk"></div><div class="blk brk v" style="grid-column:span 1"><span>SEM BK</span></div><div class="blk meet v" style="grid-column:span 1"><span>MEETING<br>ONLINE</span></div><div class="blk brk" style="grid-column:span 2"><span>SEM<br>BREAK</span></div><div class="blk ph v" style="grid-column:span 1"><span>Public<br>Holiday</span></div><div class="blk brk v" style="grid-column:span 1"><span>SEM BK</span></div><div class="blk"></div><div class="blk dumb" style="grid-column:span 2"><span>START<br>WEEK 22</span></div><div class="blk dumb v" style="grid-column:span 1"><span>PROPOSAL</span></div><div class="blk dumb v" style="grid-column:span 1"><span>FINALISTS</span></div><div class="blk dumb" style="grid-column:span 3"><span>HACK +<br>SLIDES</span></div><div class="mon">Feb<small>2027</small></div><div class="num">1</div><div class="num">2</div><div class="num">3</div><div class="num">4</div><div class="num">5</div><div class="num">6</div><div class="num"></div><div class="num"></div><div class="num"></div><div class="num"></div><div class="num"></div><div class="num"></div><div class="num"></div><div class="num"></div><div class="num"></div><div class="num"></div><div class="num"></div><div class="num"></div><div class="num"></div><div class="num"></div><div class="num"></div><div class="num"></div><div class="num"></div><div class="num"></div><div class="num"></div><div class="num"></div><div class="num"></div><div class="num"></div><div class="num"></div><div class="num"></div><div class="num"></div><div class="num"></div><div class="num"></div><div class="num"></div><div class="num"></div><div class="blk dumb v" style="grid-column:span 1"><span>HACK +<br>SLIDES</span></div><div class="blk dumb v" style="grid-column:span 1"><span>PITCHING</span></div><div class="blk wk" style="grid-column:span 4"><span>WEEK 23</span></div><div class="blk"></div><div class="blk"></div><div class="blk"></div><div class="blk"></div><div class="blk"></div><div class="blk"></div><div class="blk"></div><div class="blk"></div><div class="blk"></div><div class="blk"></div><div class="blk"></div><div class="blk"></div><div class="blk"></div><div class="blk"></div><div class="blk"></div><div class="blk"></div><div class="blk"></div><div class="blk"></div><div class="blk"></div><div class="blk"></div><div class="blk"></div><div class="blk"></div><div class="blk"></div><div class="blk"></div><div class="blk"></div><div class="blk"></div><div class="blk"></div><div class="blk"></div><div class="blk"></div><div class="mkt" style="grid-column:23/29;grid-row:4/6"></div><div class="mkt-tag" style="grid-column:23/29;grid-row:6/8">MARKETING<small>18 – 23 Jan</small></div></div>
+      <p class="note-strip rise" style="--d:5;top:912px"><i aria-hidden="true"></i>19 Jan: weekly meetings start (online) · 27: proposal · 28: finalists · 29 Jan – 1 Feb: hack + slides · 2 Feb: pitching</p>
+      <svg class="asterisk mint" style="left:1720px;top:96px;width:100px;height:100px" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4v92M4 50h92M17.5 17.5l65 65M82.5 17.5l-65 65"/></svg>
+      <div class="footer"><span>CSS / SEM 1 WRAP</span><span>02 / 05</span></div>
+    </section>
+
+    <!-- 3 · Other events -->
+    <section class="slide" aria-label="Slide 3: Other events" hidden>
+      <div class="head">
+        <p class="eyebrow rise">Semester 2 / Events</p>
+        <h1 class="rise" style="--d:1">Other <em>events.</em></h1>
+        <p class="lede rise" style="--d:2">JC event, NottsHack, Women in STEM and AGM, February to April 2027.</p>
+      </div>
+      <div class="planner pop" style="--d:3;top:394px;--bh:112px"><div></div><div class="wd">M</div><div class="wd">T</div><div class="wd">W</div><div class="wd">T</div><div class="wd">F</div><div class="wd">S</div><div class="wd">S</div><div class="wd">M</div><div class="wd">T</div><div class="wd">W</div><div class="wd">T</div><div class="wd">F</div><div class="wd">S</div><div class="wd">S</div><div class="wd">M</div><div class="wd">T</div><div class="wd">W</div><div class="wd">T</div><div class="wd">F</div><div class="wd">S</div><div class="wd">S</div><div class="wd">M</div><div class="wd">T</div><div class="wd">W</div><div class="wd">T</div><div class="wd">F</div><div class="wd">S</div><div class="wd">S</div><div class="wd">M</div><div class="wd">T</div><div class="wd">W</div><div class="wd">T</div><div class="wd">F</div><div class="wd">S</div><div class="wd">S</div><div class="mon">Feb<small>2027</small></div><div class="num">1</div><div class="num">2</div><div class="num">3</div><div class="num">4</div><div class="num">5</div><div class="num">6</div><div class="num">7</div><div class="num">8</div><div class="num">9</div><div class="num">10</div><div class="num">11</div><div class="num">12</div><div class="num">13</div><div class="num">14</div><div class="num">15</div><div class="num">16</div><div class="num">17</div><div class="num">18</div><div class="num">19</div><div class="num">20</div><div class="num">21</div><div class="num">22</div><div class="num">23</div><div class="num">24</div><div class="num">25</div><div class="num">26</div><div class="num">27</div><div class="num">28</div><div class="num"></div><div class="num"></div><div class="num"></div><div class="num"></div><div class="num"></div><div class="num"></div><div class="num"></div><div class="blk dumb v" style="grid-column:span 1"><span>HACK +<br>SLIDES</span></div><div class="blk dumb v" style="grid-column:span 1"><span>PITCHING</span></div><div class="blk wk" style="grid-column:span 4"><span>WEEK 23</span></div><div class="blk"></div><div class="blk wk" style="grid-column:span 6"><span>WEEK 24</span></div><div class="blk"></div><div class="blk wk" style="grid-column:span 6"><span>WEEK 25</span></div><div class="blk"></div><div class="blk wk maybe" style="grid-column:span 6"><span>JC EVENT?<br>SUGGESTED</span></div><div class="blk"></div><div class="blk"></div><div class="blk"></div><div class="blk"></div><div class="blk"></div><div class="blk"></div><div class="blk"></div><div class="blk"></div><div class="mon">Mar<small>2027</small></div><div class="num">1</div><div class="num">2</div><div class="num">3</div><div class="num">4</div><div class="num">5</div><div class="num">6</div><div class="num">7</div><div class="num">8</div><div class="num">9</div><div class="num">10</div><div class="num">11</div><div class="num">12</div><div class="num">13</div><div class="num">14</div><div class="num">15</div><div class="num">16</div><div class="num">17</div><div class="num">18</div><div class="num">19</div><div class="num">20</div><div class="num">21</div><div class="num">22</div><div class="num">23</div><div class="num">24</div><div class="num">25</div><div class="num">26</div><div class="num">27</div><div class="num">28</div><div class="num">29</div><div class="num">30</div><div class="num">31</div><div class="num"></div><div class="num"></div><div class="num"></div><div class="num"></div><div class="blk tbc" style="grid-column:span 31"><span>NOTTSHACK ’27 · POSTPONED FROM 25 – 27 FEB<br>NEW DATE IN MARCH, TO BE CONFIRMED WITH BEN AND SELINA</span></div><div class="blk"></div><div class="blk"></div><div class="blk"></div><div class="blk"></div><div class="mon">Apr<small>2027</small></div><div class="num"></div><div class="num"></div><div class="num"></div><div class="num">1</div><div class="num">2</div><div class="num">3</div><div class="num">4</div><div class="num">5</div><div class="num">6</div><div class="num">7</div><div class="num">8</div><div class="num">9</div><div class="num">10</div><div class="num">11</div><div class="num">12</div><div class="num">13</div><div class="num">14</div><div class="num">15</div><div class="num">16</div><div class="num">17</div><div class="num">18</div><div class="num">19</div><div class="num">20</div><div class="num">21</div><div class="num">22</div><div class="num">23</div><div class="num">24</div><div class="num">25</div><div class="num">26</div><div class="num">27</div><div class="num">28</div><div class="num">29</div><div class="num">30</div><div class="num"></div><div class="num"></div><div class="blk"></div><div class="blk"></div><div class="blk"></div><div class="blk wk" style="grid-column:span 3"><span>WEEK 31</span></div><div class="blk"></div><div class="blk pink" style="grid-column:span 2"><span>WOMEN<br>IN STEM</span></div><div class="blk wk" style="grid-column:span 4"><span>WEEK 32</span></div><div class="blk"></div><div class="blk lav maybe" style="grid-column:span 6"><span>AGM?<br>WEEK 33</span></div><div class="blk"></div><div class="blk lav maybe" style="grid-column:span 6"><span>AGM?<br>WEEK 34</span></div><div class="blk"></div><div class="blk wk" style="grid-column:span 5"><span>WEEK 35</span></div><div class="blk"></div><div class="blk"></div></div>
+      <p class="note-strip rise" style="--d:5;top:916px"><i aria-hidden="true"></i>A question mark, dashed border or stripes means not confirmed yet.</p>
+      <div class="footer"><span>CSS / SEM 1 WRAP</span><span>03 / 05</span></div>
+    </section>
+
+    <!-- 4 · Calendar -->
+    <section class="slide" aria-label="Slide 4: Calendar" hidden>
+      <div class="head" style="top:72px">
+        <p class="eyebrow rise">January to April 2027</p>
+        <h1 class="rise" style="--d:1;font-size:88px;margin:14px 0 0">Semester 2 <em>calendar.</em></h1>
+      </div>
+      <div class="planner pop" style="--d:3;top:262px;--bh:112px;--nh:34px"><div></div><div class="wd">M</div><div class="wd">T</div><div class="wd">W</div><div class="wd">T</div><div class="wd">F</div><div class="wd">S</div><div class="wd">S</div><div class="wd">M</div><div class="wd">T</div><div class="wd">W</div><div class="wd">T</div><div class="wd">F</div><div class="wd">S</div><div class="wd">S</div><div class="wd">M</div><div class="wd">T</div><div class="wd">W</div><div class="wd">T</div><div class="wd">F</div><div class="wd">S</div><div class="wd">S</div><div class="wd">M</div><div class="wd">T</div><div class="wd">W</div><div class="wd">T</div><div class="wd">F</div><div class="wd">S</div><div class="wd">S</div><div class="wd">M</div><div class="wd">T</div><div class="wd">W</div><div class="wd">T</div><div class="wd">F</div><div class="wd">S</div><div class="wd">S</div><div class="mon">Jan<small>2027</small></div><div class="num"></div><div class="num"></div><div class="num"></div><div class="num"></div><div class="num">1</div><div class="num">2</div><div class="num">3</div><div class="num">4</div><div class="num">5</div><div class="num">6</div><div class="num">7</div><div class="num">8</div><div class="num">9</div><div class="num">10</div><div class="num">11</div><div class="num">12</div><div class="num">13</div><div class="num">14</div><div class="num">15</div><div class="num">16</div><div class="num">17</div><div class="num">18</div><div class="num meet-day">19</div><div class="num">20</div><div class="num">21</div><div class="num">22</div><div class="num">23</div><div class="num">24</div><div class="num">25</div><div class="num">26</div><div class="num">27</div><div class="num">28</div><div class="num">29</div><div class="num">30</div><div class="num">31</div><div class="blk"></div><div class="blk"></div><div class="blk"></div><div class="blk"></div><div class="blk ph v" style="grid-column:span 1"><span>Public<br>Holiday</span></div><div class="blk study v" style="grid-column:span 1"><span>STUDY WK</span></div><div class="blk"></div><div class="blk exam" style="grid-column:span 6"><span>SEMESTER 1<br>EXAMS</span></div><div class="blk"></div><div class="blk exam" style="grid-column:span 6"><span>SEMESTER 1<br>EXAMS</span></div><div class="blk"></div><div class="blk brk v" style="grid-column:span 1"><span>SEM BK</span></div><div class="blk meet v" style="grid-column:span 1"><span>MEETING<br>ONLINE</span></div><div class="blk brk" style="grid-column:span 2"><span>SEM<br>BREAK</span></div><div class="blk ph v" style="grid-column:span 1"><span>Public<br>Holiday</span></div><div class="blk brk v" style="grid-column:span 1"><span>SEM BK</span></div><div class="blk"></div><div class="blk dumb" style="grid-column:span 2"><span>START<br>WEEK 22</span></div><div class="blk dumb v" style="grid-column:span 1"><span>PROPOSAL</span></div><div class="blk dumb v" style="grid-column:span 1"><span>FINALISTS</span></div><div class="blk dumb" style="grid-column:span 3"><span>HACK +<br>SLIDES</span></div><div class="mon">Feb<small>2027</small></div><div class="num">1</div><div class="num">2</div><div class="num">3</div><div class="num">4</div><div class="num">5</div><div class="num">6</div><div class="num">7</div><div class="num">8</div><div class="num">9</div><div class="num">10</div><div class="num">11</div><div class="num">12</div><div class="num">13</div><div class="num">14</div><div class="num">15</div><div class="num">16</div><div class="num">17</div><div class="num">18</div><div class="num">19</div><div class="num">20</div><div class="num">21</div><div class="num">22</div><div class="num">23</div><div class="num">24</div><div class="num">25</div><div class="num">26</div><div class="num">27</div><div class="num">28</div><div class="num"></div><div class="num"></div><div class="num"></div><div class="num"></div><div class="num"></div><div class="num"></div><div class="num"></div><div class="blk dumb v" style="grid-column:span 1"><span>HACK +<br>SLIDES</span></div><div class="blk dumb v" style="grid-column:span 1"><span>PITCHING</span></div><div class="blk wk" style="grid-column:span 4"><span>WEEK 23</span></div><div class="blk"></div><div class="blk wk" style="grid-column:span 6"><span>WEEK 24</span></div><div class="blk"></div><div class="blk wk" style="grid-column:span 6"><span>WEEK 25</span></div><div class="blk"></div><div class="blk wk maybe" style="grid-column:span 6"><span>JC EVENT?<br>WEEK 26</span></div><div class="blk"></div><div class="blk"></div><div class="blk"></div><div class="blk"></div><div class="blk"></div><div class="blk"></div><div class="blk"></div><div class="blk"></div><div class="mon">Mar<small>2027</small></div><div class="num">1</div><div class="num">2</div><div class="num">3</div><div class="num">4</div><div class="num">5</div><div class="num">6</div><div class="num">7</div><div class="num">8</div><div class="num">9</div><div class="num">10</div><div class="num">11</div><div class="num">12</div><div class="num">13</div><div class="num">14</div><div class="num">15</div><div class="num">16</div><div class="num">17</div><div class="num">18</div><div class="num">19</div><div class="num">20</div><div class="num">21</div><div class="num">22</div><div class="num">23</div><div class="num">24</div><div class="num">25</div><div class="num">26</div><div class="num">27</div><div class="num">28</div><div class="num">29</div><div class="num">30</div><div class="num">31</div><div class="num"></div><div class="num"></div><div class="num"></div><div class="num"></div><div class="blk tbc" style="grid-column:span 31"><span>NOTTSHACK ’27 · DATE TO BE CONFIRMED<br>WEEKS 27 – 31</span></div><div class="blk"></div><div class="blk"></div><div class="blk"></div><div class="blk"></div><div class="mon">Apr<small>2027</small></div><div class="num"></div><div class="num"></div><div class="num"></div><div class="num">1</div><div class="num">2</div><div class="num">3</div><div class="num">4</div><div class="num">5</div><div class="num">6</div><div class="num">7</div><div class="num">8</div><div class="num">9</div><div class="num">10</div><div class="num">11</div><div class="num">12</div><div class="num">13</div><div class="num">14</div><div class="num">15</div><div class="num">16</div><div class="num">17</div><div class="num">18</div><div class="num">19</div><div class="num">20</div><div class="num">21</div><div class="num">22</div><div class="num">23</div><div class="num">24</div><div class="num">25</div><div class="num">26</div><div class="num">27</div><div class="num">28</div><div class="num">29</div><div class="num">30</div><div class="num"></div><div class="num"></div><div class="blk"></div><div class="blk"></div><div class="blk"></div><div class="blk wk" style="grid-column:span 3"><span>WEEK 31</span></div><div class="blk"></div><div class="blk pink" style="grid-column:span 2"><span>WOMEN<br>IN STEM</span></div><div class="blk wk" style="grid-column:span 4"><span>WEEK 32</span></div><div class="blk"></div><div class="blk lav maybe" style="grid-column:span 6"><span>AGM?<br>WEEK 33</span></div><div class="blk"></div><div class="blk lav maybe" style="grid-column:span 6"><span>AGM?<br>WEEK 34</span></div><div class="blk"></div><div class="blk wk" style="grid-column:span 5"><span>WEEK 35</span></div><div class="blk"></div><div class="blk"></div><div class="mkt" style="grid-column:23/29;grid-row:2/4"></div></div>
+      <p class="legend rise" style="--d:5"><span style="--c:var(--pink)"><i style="border:5px solid #e0409f"></i>Marketing 18 – 23 Jan</span><span style="--c:var(--mint)"><i></i>Dumbathon</span><span style="--c:var(--screen)"><i></i>Weekly meetings start (online)</span><span style="--c:var(--pink)"><i></i>Women in STEM</span><span style="--c:#fff"><i class="dash"></i>Not confirmed (a ? or TBC)</span></p>
+      <div class="footer"><span>CSS / SEM 1 WRAP</span><span>04 / 05</span></div>
+    </section>
+
+    <!-- 5 · Next steps -->
+    <section class="slide" aria-label="Slide 5: Next steps" hidden>
+      <div class="head">
+        <p class="eyebrow rise">Sem 1 wrap</p>
+        <h1 class="rise" style="--d:1">Next <em>steps.</em></h1>
+        <p class="lede rise" style="--d:2">Before and during the semester break.</p>
+      </div>
+      <ol class="todo">
+        <li class="rise" style="--d:3"><span class="n" style="--c:var(--mint)">1</span><div><b>New NottsHack date</b><span class="t">Decide with Ben and Selina.</span></div></li>
+        <li class="rise" style="--d:4"><span class="n" style="--c:var(--pink)">2</span><div><b>Semester 1 exams</b><span class="t">4 – 16 January.</span></div></li>
+        <li class="rise" style="--d:5"><span class="n" style="--c:var(--lavender)">3</span><div><b>Weekly meetings start</b><span class="t">Tuesday 19 January, online.</span></div></li>
+        <li class="rise" style="--d:6"><span class="n" style="--c:var(--sun)">4</span><div><b>Dumbathon marketing</b><span class="t">18 – 23 January.</span></div></li>
+      </ol>
+      <div class="window bye pop" style="--d:5">
+        <div class="bar"><span>goodbye.exe</span><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span></div>
+        <div class="body">
+          <p class="k">&gt; semester 1 complete</p>
+          <p class="big">Good luck in your exams!</p>
+          <p class="next">&gt; see you online, 19 Jan</p>
+        </div>
+      </div>
+      <svg class="asterisk mint" style="left:1720px;top:96px;width:110px;height:110px" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4v92M4 50h92M17.5 17.5l65 65M82.5 17.5l-65 65"/></svg>
+      <div class="footer"><span>CSS / SEM 1 WRAP</span><span>05 / 05</span></div>
+    </section>
+
+  </main>
+  <div class="pager" id="pager" aria-hidden="true"></div>
+
+  <script>
+    // Minimal deck: arrows, Page Up/Down, Space, Home/End, clicks (left/right half), F fullscreen, P print, #N in the URL.
+    (function () {
+      var stage = document.getElementById('stage');
+      var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+      var pager = document.getElementById('pager');
+      var current = 0, pagerTimer = 0, shown = false;
+
+      function fit() {
+        var s = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+        stage.style.setProperty('--s', String(Math.max(0.1, s)));
+      }
+
+      function show(index) {
+        var target = Math.max(0, Math.min(slides.length - 1, index));
+        // Already on this slide (e.g. Next on the last slide): do nothing, so it doesn't replay.
+        if (shown && target === current) return;
+        shown = true;
+        current = target;
+        slides.forEach(function (slide, i) {
+          var active = i === current;
+          slide.hidden = !active;
+          slide.classList.remove('is-active');
+          slide.setAttribute('aria-hidden', String(!active));
+        });
+        void slides[current].offsetWidth;
+        slides[current].classList.add('is-active');
+        document.title = 'CSS Weekly #06 — Slide ' + (current + 1) + ' of ' + slides.length;
+        try { history.replaceState(null, '', '#' + (current + 1)); } catch (e) {}
+        pager.textContent = (current + 1) + ' / ' + slides.length;
+        pager.classList.add('on');
+        clearTimeout(pagerTimer);
+        pagerTimer = setTimeout(function () { pager.classList.remove('on'); }, 1600);
+      }
+
+      function toggleFullscreen() {
+        try {
+          if (document.fullscreenElement) document.exitFullscreen();
+          else document.documentElement.requestFullscreen();
+        } catch (e) {}
+      }
+
+      document.addEventListener('keydown', function (e) {
+        if (e.metaKey || e.ctrlKey || e.altKey) return;
+        var k = e.key;
+        if (k === 'ArrowRight' || k === 'PageDown' || (k === ' ' && !e.shiftKey)) { e.preventDefault(); show(current + 1); }
+        else if (k === 'ArrowLeft' || k === 'PageUp' || (k === ' ' && e.shiftKey)) { e.preventDefault(); show(current - 1); }
+        else if (k === 'Home') show(0);
+        else if (k === 'End') show(slides.length - 1);
+        else if (k === 'f' || k === 'F') toggleFullscreen();
+        else if (k === 'p' || k === 'P') window.print();
+      });
+      document.addEventListener('click', function (e) {
+        if (e.button !== 0 || String(window.getSelection()) || e.target.closest('button, a, [data-no-nav]')) return;
+        show(current + (e.clientX < window.innerWidth / 2 ? -1 : 1));
+      });
+      window.addEventListener('resize', fit);
+      window.addEventListener('hashchange', function () {
+        var m = /^#(\d+)$/.exec(location.hash);
+        if (m && Number(m[1]) - 1 !== current) show(Number(m[1]) - 1);
+      });
+
+      fit();
+      var m = /^#(\d+)$/.exec(location.hash);
+      show(m ? Number(m[1]) - 1 : 0);
+    })();
+  </script>
+
+</body>
+</html>
